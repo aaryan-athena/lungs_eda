@@ -21,7 +21,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "webapp"))
 
 from fastapi import FastAPI, HTTPException, UploadFile  # noqa: E402
 from fastapi.concurrency import run_in_threadpool  # noqa: E402
-from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.responses import FileResponse, RedirectResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from PIL import UnidentifiedImageError  # noqa: E402
 
@@ -80,7 +80,8 @@ def landing():
 
 @app.get("/analyze", include_in_schema=False)
 def analyze_page():
-    return FileResponse(STATIC / "analyze.html")
+    # The analyzer now lives on the single page; keep old links working.
+    return RedirectResponse("/#analyze")
 
 
 @app.get("/api/model")
